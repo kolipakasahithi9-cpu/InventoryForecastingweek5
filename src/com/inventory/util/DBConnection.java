@@ -12,7 +12,7 @@ public class DBConnection {
     private static final String USERNAME = "root";
 
     // MySQL Password
-    private static final String PASSWORD = "Sahithi@25";
+    private static final String PASSWORD = "password";
 
     public static Connection getConnection() {
 

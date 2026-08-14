@@ -1,0 +1,9 @@
+.classpath
+.project
+.settings/
+bin/
+target/
+*.class
+*.log
+__pycache__/
+*.pyc

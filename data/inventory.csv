@@ -1,0 +1,10 @@
+id,product_name,category,stock,price,sales,date
+2,Mouse,Electronics,100,500.0,30,2026-08-01
+3,Keyboard,Electronics,80,1200.0,18,2026-08-01
+5,Laptop,Electronics,25,56000.0,10,2026-08-01
+6,Laptop,Electronics,23,56000.0,12,2026-08-02
+7,Laptop,Electronics,20,56000.0,15,2026-08-03
+8,Laptop,Electronics,18,56000.0,18,2026-08-04
+9,Laptop,Electronics,15,56000.0,20,2026-08-05
+10,Laptop,Electronics,12,56000.0,17,2026-08-06
+11,Laptop,Electronics,10,56000.0,22,2026-08-07
