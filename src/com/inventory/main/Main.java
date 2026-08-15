@@ -1,4 +1,6 @@
+
 package com.inventory.main;
+import com.inventory.util.PythonAPIClient; 
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -14,19 +16,22 @@ public class Main {
         InventoryController controller = new InventoryController();
 
         int choice;
+        
+        
 
         do {
 
-            System.out.println("\n========== Inventory Management System ==========");
-            System.out.println("1. Add Product");
-            System.out.println("2. View Products");
-            System.out.println("3. Search Product");
-            System.out.println("4. Update Product");
-            System.out.println("5. Delete Product");
-            System.out.println("6. Exit");
-            System.out.print("Enter your choice: ");
+        	System.out.println("1. Add Product");
+        	System.out.println("2. View Products");
+        	System.out.println("3. Search Product");
+        	System.out.println("4. Update Product");
+        	System.out.println("5. Delete Product");
+        	System.out.println("6. Forecast Demand");
+        	System.out.println("7. Exit");
 
-            choice = sc.nextInt();
+        	System.out.print("Enter your choice: ");
+
+        	choice = sc.nextInt();
 
             switch (choice) {
 
@@ -146,6 +151,62 @@ public class Main {
 
             case 6:
 
+                System.out.print(
+                        "Enter Product ID for Forecast: "
+                );
+
+                int forecastId = sc.nextInt();
+
+                Inventory forecastProduct =
+                        controller.searchProduct(forecastId);
+
+                if (forecastProduct != null) {
+
+                    System.out.println(
+                            "Product Found:"
+                    );
+
+                    System.out.println(forecastProduct);
+
+                    System.out.print(
+                            "Enter number of days to forecast: "
+                    );
+
+                    int days = sc.nextInt();
+
+                    try {
+
+                        String result =
+                                PythonAPIClient.getForecast(
+                                        forecastProduct.getId(),
+                                        forecastProduct.getStock(),
+                                        days
+                                );
+
+                        System.out.println(
+                                "\n========== Forecast Result =========="
+                        );
+
+                        System.out.println(result);
+
+                    } catch (Exception e) {
+
+                        System.out.println(
+                                "Error connecting to Python API: "
+                                        + e.getMessage()
+                        );
+                    }
+
+                } else {
+
+                    System.out.println(
+                            "Product Not Found"
+                    );
+                }
+
+                break;
+            case 7:
+
                 System.out.println("Thank You!");
 
                 break;
@@ -156,7 +217,7 @@ public class Main {
 
             }
 
-        } while (choice != 6);
+        } while (choice != 7);
 
         sc.close();
 

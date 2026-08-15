@@ -7,3 +7,25 @@ target/
 *.log
 __pycache__/
 *.pyc
+# Python virtual environment
+python-api/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Java compiled files
+bin/
+target/
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
